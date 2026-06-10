@@ -27,3 +27,7 @@ Each weekly file has day-of-week headings (Monday–Friday). Add brief, natural 
 ## Updating the Log
 
 To add a note for today, open the current week's file and append under the correct day heading. If the file doesn't exist yet, run `./log.py` first to create it. After editing, run `./log.py --git-only` to commit and push.
+
+## Summarizing a Specific Day
+
+When summarizing work for a specific date (e.g. "what did I do on Monday"), filter Claude Code session logs by the `timestamp` field inside each JSONL file — do not rely solely on file modification time. Each message in a `.jsonl` session file has a `timestamp` in milliseconds since epoch. Only include messages whose timestamp falls within the requested calendar day (local time). This prevents multi-day sessions from bleeding into the wrong day's summary.
